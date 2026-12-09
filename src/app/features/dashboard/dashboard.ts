@@ -30,7 +30,7 @@ import { PatientTable } from './components/patient-table/patient-table';
       <section class="flex flex-col gap-3">
         <h2 class="text-base font-medium text-ink">My Patients</h2>
         <div
-          class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-card"
+          class="flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-sm"
         >
           <app-patient-table
             [patients]="filteredPatients()"

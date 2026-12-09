@@ -17,22 +17,48 @@ import { StatusBadge } from '../../../../shared/components/status-badge/status-b
     >
       <ng-template pTemplate="header">
         <tr>
-          <th>Name</th>
-          <th>Room</th>
-          <th>Condition</th>
-          <th>Status</th>
+          <th
+            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
+          >
+            Name
+          </th>
+          <th
+            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
+          >
+            Room
+          </th>
+          <th
+            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
+          >
+            Condition
+          </th>
+          <th
+            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
+          >
+            Status
+          </th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-patient>
         <tr
           [pSelectableRow]="patient"
-          class="cursor-pointer hover:bg-brand-50"
+          class="cursor-pointer transition-colors hover:bg-brand-50"
           [class.bg-brand-50]="selected()?.id === patient.id"
         >
-          <td class="font-medium text-ink">{{ patient.name }}</td>
-          <td>{{ patient.roomNumber }}</td>
-          <td>{{ patient.condition }}</td>
-          <td>
+          <td
+            class="border-b border-line px-5 py-3.5 text-sm font-medium text-ink"
+          >
+            {{ patient.name }}
+          </td>
+          <td
+            class="border-b border-line px-5 py-3.5 text-sm text-ink-muted tabular-nums"
+          >
+            {{ patient.roomNumber }}
+          </td>
+          <td class="border-b border-line px-5 py-3.5 text-sm text-ink">
+            {{ patient.condition }}
+          </td>
+          <td class="border-b border-line px-5 py-3.5">
             <app-status-badge [status]="patient.status" />
           </td>
         </tr>

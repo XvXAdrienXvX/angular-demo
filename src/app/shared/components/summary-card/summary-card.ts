@@ -4,15 +4,23 @@ import { Component, input } from '@angular/core';
   selector: 'app-summary-card',
   template: `
     <div
-      class="flex h-50 w-full flex-col items-center justify-center gap-2 rounded-card border border-line bg-surface p-4 shadow-card"
+      class="flex h-50 w-full items-start justify-between rounded-card border border-line bg-surface p-5 shadow-sm"
     >
-      <i
-        [class]="icon()"
-        class="text-3xl text-brand-600"
-        aria-hidden="true"
-      ></i>
-      <span class="text-sm text-ink-muted">{{ label() }}</span>
-      <span class="text-2xl font-bold text-ink">{{ value() }}</span>
+      <div class="flex flex-col gap-2">
+        <span
+          class="text-xs font-semibold tracking-wider text-ink-muted uppercase"
+        >
+          {{ label() }}
+        </span>
+        <span class="text-3xl font-semibold text-ink tabular-nums">{{
+          value()
+        }}</span>
+      </div>
+      <span
+        class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"
+      >
+        <i [class]="icon()" class="text-xl" aria-hidden="true"></i>
+      </span>
     </div>
   `,
 })
