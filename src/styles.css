@@ -6,6 +6,7 @@
 @import 'tailwindcss/preflight.css' layer(base);
 @import 'tailwindcss/utilities.css' layer(utilities);
 @plugin 'tailwindcss-primeui';
+@import 'primeicons/primeicons.css' layer(primeng);
 
 /*
  * Clinic theme (Tailwind v4 defines its config in CSS).

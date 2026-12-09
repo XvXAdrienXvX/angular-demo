@@ -1,25 +1,42 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag } from 'primeng/tag';
 import { PatientStatus } from '../../../models/patient.model';
-
-type StatusSeverity = 'success' | 'warn' | 'danger';
 
 @Component({
   selector: 'app-status-badge',
-  imports: [Tag],
-  template: `<p-tag [value]="status()" [severity]="severity()" />`,
+  template: `
+    <span
+      role="img"
+      [attr.aria-label]="status()"
+      [attr.title]="status()"
+      [class]="classes()"
+      class="inline-flex h-7 w-12 items-center justify-center rounded-full text-base text-white shadow-sm"
+    >
+      <i [class]="icon()" aria-hidden="true"></i>
+    </span>
+  `,
 })
 export class StatusBadge {
   readonly status = input.required<PatientStatus>();
 
-  protected readonly severity = computed<StatusSeverity>(() => {
+  protected readonly classes = computed(() => {
     switch (this.status()) {
       case 'stable':
-        return 'success';
+        return 'bg-emerald-500';
       case 'warning':
-        return 'warn';
+        return 'bg-amber-500';
       case 'critical':
-        return 'danger';
+        return 'bg-red-600';
+    }
+  });
+
+  protected readonly icon = computed(() => {
+    switch (this.status()) {
+      case 'stable':
+        return 'pi pi-check-circle';
+      case 'warning':
+        return 'pi pi-exclamation-circle';
+      case 'critical':
+        return 'pi pi-exclamation-triangle';
     }
   });
 }

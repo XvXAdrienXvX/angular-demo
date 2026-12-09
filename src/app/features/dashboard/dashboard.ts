@@ -19,6 +19,7 @@ import { PatientTable } from './components/patient-table/patient-table';
         @for (card of summaryCards(); track card.label) {
           <app-summary-card
             class="min-w-0 flex-1"
+            [icon]="card.icon"
             [label]="card.label"
             [value]="card.value"
           />
@@ -71,9 +72,21 @@ export class Dashboard {
     ).length;
 
     return [
-      { label: 'Active Patients', value: assignedPatients.length },
-      { label: 'Critical Patients', value: criticalCount },
-      { label: 'Stable Patients', value: stableCount },
+      {
+        label: 'Active Patients',
+        value: assignedPatients.length,
+        icon: 'pi pi-users',
+      },
+      {
+        label: 'Critical Patients',
+        value: criticalCount,
+        icon: 'pi pi-exclamation-triangle',
+      },
+      {
+        label: 'Stable Patients',
+        value: stableCount,
+        icon: 'pi pi-check-circle',
+      },
     ];
   });
 
