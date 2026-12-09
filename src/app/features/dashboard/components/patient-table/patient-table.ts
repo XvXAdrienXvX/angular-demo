@@ -1,9 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { PrimeTemplate } from 'primeng/api';
 import { TableModule } from 'primeng/table';
 import { Patient } from '../../../../models/patient.model';
+import { Modal } from '../../../../shared/components/modal/modal';
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
 import { cn } from '../../../../shared/utils/cn';
+import { PatientDetails } from '../patient-details/patient-details';
 
 const HEADER_CELL =
   'border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase';
@@ -11,7 +13,7 @@ const BODY_CELL = 'border-b border-line px-5 py-3.5';
 
 @Component({
   selector: 'app-patient-table',
-  imports: [TableModule, PrimeTemplate, StatusBadge],
+  imports: [TableModule, PrimeTemplate, StatusBadge, Modal, PatientDetails],
   template: `
     <p-table
       [value]="patients()"
@@ -29,7 +31,11 @@ const BODY_CELL = 'border-b border-line px-5 py-3.5';
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-patient>
-        <tr [pSelectableRow]="patient" [class]="rowClass(patient)">
+        <tr
+          [pSelectableRow]="patient"
+          [class]="rowClass(patient)"
+          (click)="details.set(patient)"
+        >
           <td [class]="cells.name">{{ patient.name }}</td>
           <td [class]="cells.room">{{ patient.roomNumber }}</td>
           <td [class]="cells.condition">{{ patient.condition }}</td>
@@ -39,12 +45,24 @@ const BODY_CELL = 'border-b border-line px-5 py-3.5';
         </tr>
       </ng-template>
     </p-table>
+
+    <app-modal
+      [open]="details() !== null"
+      [title]="details()?.name ?? ''"
+      (closed)="details.set(null)"
+    >
+      @if (details(); as patient) {
+        <app-patient-details [patient]="patient" />
+      }
+    </app-modal>
   `,
 })
 export class PatientTable {
   readonly patients = input.required<Patient[]>();
   readonly selected = input<Patient | null>(null);
   readonly selectedChange = output<Patient | null>();
+
+  protected readonly details = signal<Patient | null>(null);
 
   protected readonly cells = {
     header: HEADER_CELL,
