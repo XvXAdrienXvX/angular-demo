@@ -1,3 +1,45 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import 'tailwindcss';
+@layer theme, base, primeng, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@plugin 'tailwindcss-primeui';
+
+/*
+ * Clinic theme (Tailwind v4 defines its config in CSS).
+ * Values come from the palette used on the login page. Each token here maps to
+ * utilities, e.g. bg-page, bg-surface, text-ink, text-ink-muted, border-line,
+ * bg-brand-600, ring-focus, rounded-card, shadow-card.
+ * The PrimeNG preset in src/app/core/theme/clinic.ts mirrors these colors.
+ */
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  --color-page: #f9fafb;
+  --color-surface: #ffffff;
+  --color-line: #e5e7eb;
+  --color-ink: #111827;
+  --color-ink-muted: #6b7280;
+  --color-focus: #3b82f6;
+
+  --radius-card: 1rem;
+  --shadow-card:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Light-only theme: keep native controls (scrollbars, inputs) light even when the OS is dark. */
+:root {
+  color-scheme: light;
+}

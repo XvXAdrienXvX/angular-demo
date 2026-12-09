@@ -6,10 +6,10 @@ import { User } from '../../models/user.model';
 @Component({
   selector: 'app-login',
   template: `
-    <main class="flex min-h-dvh items-center justify-center bg-gray-50 p-4">
-      <section class="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 class="text-2xl font-semibold text-gray-900">Sign in</h1>
-        <p class="mt-1 text-sm text-gray-500">
+    <main class="flex min-h-dvh items-center justify-center bg-page p-4">
+      <section class="w-full max-w-md rounded-card bg-surface p-8 shadow-card">
+        <h1 class="text-2xl font-semibold text-ink">Sign in</h1>
+        <p class="mt-1 text-sm text-ink-muted">
           Choose a demo account to continue
         </p>
 
@@ -19,18 +19,18 @@ import { User } from '../../models/user.model';
               <button
                 type="button"
                 (click)="signIn(user)"
-                class="flex w-full items-center gap-4 rounded-xl border border-gray-200 p-4 text-left transition hover:border-blue-500 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                class="flex w-full items-center gap-4 rounded-xl border border-line p-4 text-left transition hover:border-brand-500 hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 <span
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
                 >
                   {{ initials(user.name) }}
                 </span>
                 <span class="flex-1">
-                  <span class="block font-medium text-gray-900">{{
+                  <span class="block font-medium text-ink">{{
                     user.name
                   }}</span>
-                  <span class="block text-sm capitalize text-gray-500">
+                  <span class="block text-sm capitalize text-ink-muted">
                     {{ user.role }} · {{ user.specialty ?? user.ward }}
                   </span>
                 </span>
