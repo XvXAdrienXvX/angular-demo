@@ -22,6 +22,7 @@ import { PatientTable } from './components/patient-table/patient-table';
             [icon]="card.icon"
             [label]="card.label"
             [value]="card.value"
+            [tone]="card.tone"
           />
         }
       </div>
@@ -76,16 +77,19 @@ export class Dashboard {
         label: 'Active Patients',
         value: assignedPatients.length,
         icon: 'pi pi-users',
+        tone: 'active',
       },
       {
         label: 'Critical Patients',
         value: criticalCount,
         icon: 'pi pi-exclamation-triangle',
+        tone: 'critical',
       },
       {
         label: 'Stable Patients',
         value: stableCount,
         icon: 'pi pi-check-circle',
+        tone: 'stable',
       },
     ];
   });
