@@ -10,7 +10,10 @@ export class ApiService {
   private http = inject(HttpClient);
   private baseUrl = inject(API_BASE_URL);
 
-  get<T>(endpoint: string, params?: HttpParams | { [param: string]: string | number | boolean }): Observable<T> {
+  get<T>(
+    endpoint: string,
+    params?: HttpParams | { [param: string]: string | number | boolean }
+  ): Observable<T> {
     return this.http.get<T>(`${this.baseUrl}/${endpoint}`, { params });
   }
 

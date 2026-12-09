@@ -6,6 +6,8 @@ export type PatientVitals = {
   lastUpdated: string;
 };
 
+export type PatientStatus = 'stable' | 'warning' | 'critical';
+
 export type Patient = {
   id: string;
   name: string;
@@ -13,7 +15,7 @@ export type Patient = {
   gender: string;
   roomNumber: string;
   condition: string;
-  status: 'stable' | 'warning' | 'critical';
+  status: PatientStatus;
   assignedDoctor: string;
   assignedDoctorId: string;
   vitals: PatientVitals;
