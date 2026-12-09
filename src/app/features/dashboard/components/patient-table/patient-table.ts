@@ -3,6 +3,11 @@ import { PrimeTemplate } from 'primeng/api';
 import { TableModule } from 'primeng/table';
 import { Patient } from '../../../../models/patient.model';
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
+import { cn } from '../../../../shared/utils/cn';
+
+const HEADER_CELL =
+  'border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase';
+const BODY_CELL = 'border-b border-line px-5 py-3.5';
 
 @Component({
   selector: 'app-patient-table',
@@ -17,48 +22,18 @@ import { StatusBadge } from '../../../../shared/components/status-badge/status-b
     >
       <ng-template pTemplate="header">
         <tr>
-          <th
-            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
-          >
-            Name
-          </th>
-          <th
-            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
-          >
-            Room
-          </th>
-          <th
-            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
-          >
-            Condition
-          </th>
-          <th
-            class="border-b border-line bg-page px-5 py-3 text-left text-xs font-semibold tracking-wider text-ink-muted uppercase"
-          >
-            Status
-          </th>
+          <th [class]="cells.header">Name</th>
+          <th [class]="cells.header">Room</th>
+          <th [class]="cells.header">Condition</th>
+          <th [class]="cells.header">Status</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-patient>
-        <tr
-          [pSelectableRow]="patient"
-          class="cursor-pointer transition-colors hover:bg-brand-50"
-          [class.bg-brand-50]="selected()?.id === patient.id"
-        >
-          <td
-            class="border-b border-line px-5 py-3.5 text-sm font-medium text-ink"
-          >
-            {{ patient.name }}
-          </td>
-          <td
-            class="border-b border-line px-5 py-3.5 text-sm text-ink-muted tabular-nums"
-          >
-            {{ patient.roomNumber }}
-          </td>
-          <td class="border-b border-line px-5 py-3.5 text-sm text-ink">
-            {{ patient.condition }}
-          </td>
-          <td class="border-b border-line px-5 py-3.5">
+        <tr [pSelectableRow]="patient" [class]="rowClass(patient)">
+          <td [class]="cells.name">{{ patient.name }}</td>
+          <td [class]="cells.room">{{ patient.roomNumber }}</td>
+          <td [class]="cells.condition">{{ patient.condition }}</td>
+          <td [class]="cells.status">
             <app-status-badge [status]="patient.status" />
           </td>
         </tr>
@@ -70,4 +45,19 @@ export class PatientTable {
   readonly patients = input.required<Patient[]>();
   readonly selected = input<Patient | null>(null);
   readonly selectedChange = output<Patient | null>();
+
+  protected readonly cells = {
+    header: HEADER_CELL,
+    name: cn(BODY_CELL, 'text-sm font-medium text-ink'),
+    room: cn(BODY_CELL, 'text-sm text-ink-muted tabular-nums'),
+    condition: cn(BODY_CELL, 'text-sm text-ink'),
+    status: BODY_CELL,
+  };
+
+  protected rowClass(patient: Patient): string {
+    return cn(
+      'cursor-pointer transition-colors hover:bg-brand-50',
+      this.selected()?.id === patient.id && 'bg-brand-50'
+    );
+  }
 }

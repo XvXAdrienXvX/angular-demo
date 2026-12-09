@@ -1,5 +1,15 @@
 import { Component, computed, input } from '@angular/core';
 import { PatientStatus } from '../../../models/patient.model';
+import { cn } from '../../utils/cn';
+
+const BADGE_BASE =
+  'inline-flex h-7 w-12 items-center justify-center rounded-full text-base text-white shadow-sm';
+
+const STATUS_STYLES: Record<PatientStatus, { color: string; icon: string }> = {
+  stable: { color: 'bg-emerald-500', icon: 'pi pi-check-circle' },
+  warning: { color: 'bg-amber-500', icon: 'pi pi-exclamation-circle' },
+  critical: { color: 'bg-red-600', icon: 'pi pi-exclamation-triangle' },
+};
 
 @Component({
   selector: 'app-status-badge',
@@ -8,35 +18,17 @@ import { PatientStatus } from '../../../models/patient.model';
       role="img"
       [attr.aria-label]="status()"
       [attr.title]="status()"
-      [class]="classes()"
-      class="inline-flex h-7 w-12 items-center justify-center rounded-full text-base text-white shadow-sm"
+      [class]="badgeClass()"
     >
-      <i [class]="icon()" aria-hidden="true"></i>
+      <i [class]="style().icon" aria-hidden="true"></i>
     </span>
   `,
 })
 export class StatusBadge {
   readonly status = input.required<PatientStatus>();
 
-  protected readonly classes = computed(() => {
-    switch (this.status()) {
-      case 'stable':
-        return 'bg-emerald-500';
-      case 'warning':
-        return 'bg-amber-500';
-      case 'critical':
-        return 'bg-red-600';
-    }
-  });
-
-  protected readonly icon = computed(() => {
-    switch (this.status()) {
-      case 'stable':
-        return 'pi pi-check-circle';
-      case 'warning':
-        return 'pi pi-exclamation-circle';
-      case 'critical':
-        return 'pi pi-exclamation-triangle';
-    }
-  });
+  protected readonly style = computed(() => STATUS_STYLES[this.status()]);
+  protected readonly badgeClass = computed(() =>
+    cn(BADGE_BASE, this.style().color)
+  );
 }
