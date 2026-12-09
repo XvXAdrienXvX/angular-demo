@@ -10,11 +10,11 @@ import { User } from '../../models/user.model';
       <section class="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
         <h1 class="text-2xl font-semibold text-gray-900">Sign in</h1>
         <p class="mt-1 text-sm text-gray-500">
-          Choose a demo account to continue.
+          Choose a demo account to continue
         </p>
 
         <ul class="mt-6 space-y-3">
-          @for (user of users; track user.id) {
+          @for (user of users(); track user.id) {
             <li>
               <button
                 type="button"
@@ -47,6 +47,10 @@ export class Login {
   private readonly router = inject(Router);
 
   protected readonly users = this.auth.users;
+
+  ngOnInit(): void {
+    this.auth.fetchUsers();
+  }
 
   protected signIn(user: User): void {
     this.auth.login(user);
