@@ -1,8 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Patient } from '../../models/patient.model';
 import { PrimeTemplate } from 'primeng/api';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
+import { AuthService } from '../../core/services/auth';
+import { PatientService } from '../../core/services/patient';
 
 type StatusSeverity = 'success' | 'warn' | 'danger';
 
@@ -21,7 +23,7 @@ type SummaryCard = {
         <div
           class="size-10 shrink-0 rounded-full border border-line bg-surface"
         ></div>
-        <h1 class="text-xl font-semibold text-ink">Welcome Dr XXXX</h1>
+        <h1 class="text-xl font-semibold text-ink">Welcome {{this.username()}}</h1>
       </div>
 
       <!-- Summary cards -->
@@ -43,7 +45,7 @@ type SummaryCard = {
           class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-card"
         >
           <p-table
-            [value]="patients()"
+            [value]="filteredPatients()"
             dataKey="id"
             selectionMode="single"
             [selection]="selectedPatient()"
@@ -81,6 +83,42 @@ type SummaryCard = {
   `,
 })
 export class Dashboard {
+  private readonly auth = inject(AuthService);
+  private readonly patientService = inject(PatientService);
+  readonly currentUser = this.auth.currentUser;
+  readonly patients = this.patientService.patients;
+  
+  readonly selectedPatient = signal<Patient | null>(null);
+
+  readonly username = computed(() => this.currentUser()?.name ?? '');
+
+  readonly filteredPatients = computed(() => {
+    const userId = this.currentUser()?.id;
+    const list = this.patients();
+
+    if (!userId) {
+      return [];
+    }
+
+    return list.filter((patient) => patient.assignedDoctorId === userId);
+  });
+
+  readonly summaryCards = computed<SummaryCard[]>(() => {
+    const assignedPatients = this.filteredPatients();
+    const criticalCount = assignedPatients.filter((p) => p.status === 'critical').length;
+    const stableCount = assignedPatients.filter((p) => p.status === 'stable').length;
+
+    return [
+      { label: 'Active Patients', value: assignedPatients.length },
+      { label: 'Critical Patients', value: criticalCount },
+      { label: 'Stable Patients', value: stableCount },
+    ];
+ });
+
+  ngOnInit(){
+    this.patientService.fetchPatients();
+  }
+  
   severityFor(status: Patient['status']): StatusSeverity {
     switch (status) {
       case 'stable':
@@ -92,66 +130,4 @@ export class Dashboard {
     }
   }
 
-  readonly selectedPatient = signal<Patient | null>(null);
-
-  // Hardcoded placeholder data - replace with service-backed signals later.
-  readonly summaryCards = signal<SummaryCard[]>([
-    { label: 'Active Patients', value: 2 },
-    { label: 'Critical Alerts', value: 3 },
-    { label: 'Stable Patients', value: 5 },
-  ]);
-
-  readonly patients = signal<Patient[]>([
-    {
-      id: '1',
-      name: 'Patient One',
-      age: 54,
-      gender: 'Female',
-      roomNumber: '101',
-      condition: 'Post-op recovery',
-      status: 'stable',
-      assignedDoctor: 'Dr XXXX',
-      vitals: {
-        heartRate: 72,
-        bloodPressure: '120/80',
-        spo2: 98,
-        temperature: 36.8,
-        lastUpdated: '2026-12-09T08:00:00Z',
-      },
-    },
-    {
-      id: '2',
-      name: 'Patient Two',
-      age: 67,
-      gender: 'Male',
-      roomNumber: '104',
-      condition: 'Pneumonia',
-      status: 'critical',
-      assignedDoctor: 'Dr XXXX',
-      vitals: {
-        heartRate: 128,
-        bloodPressure: '90/60',
-        spo2: 88,
-        temperature: 39.2,
-        lastUpdated: '2026-12-09T08:00:00Z',
-      },
-    },
-    {
-      id: '3',
-      name: 'Patient Three',
-      age: 41,
-      gender: 'Male',
-      roomNumber: '210',
-      condition: 'Observation',
-      status: 'warning',
-      assignedDoctor: 'Dr XXXX',
-      vitals: {
-        heartRate: 96,
-        bloodPressure: '135/88',
-        spo2: 94,
-        temperature: 37.6,
-        lastUpdated: '2026-12-09T08:00:00Z',
-      },
-    },
-  ]);
 }

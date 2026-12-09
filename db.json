@@ -39,6 +39,7 @@
       "condition": "Post-Op Cardiac Surgery",
       "status": "critical",
       "assignedDoctor": "Dr. Aris Thorne",
+      "assignedDoctorId": "u-1",
       "vitals": {
         "heartRate": 118,
         "bloodPressure": "152/98",
@@ -56,6 +57,7 @@
       "condition": "Acute Respiratory Distress",
       "status": "warning",
       "assignedDoctor": "Dr. Elena Rostova",
+      "assignedDoctorId": "u-2",
       "vitals": {
         "heartRate": 88,
         "bloodPressure": "130/85",
@@ -73,6 +75,7 @@
       "condition": "Observation - Mild Concussion",
       "status": "stable",
       "assignedDoctor": "Dr. Aris Thorne",
+      "assignedDoctorId": "u-1",
       "vitals": {
         "heartRate": 72,
         "bloodPressure": "118/76",
@@ -89,7 +92,8 @@
       "roomNumber": "ICU-01",
       "condition": "Congestive Heart Failure",
       "status": "critical",
-      "assignedDoctor": "Dr. Maya Patel",
+      "assignedDoctor": "Dr. Aris Thorne",
+      "assignedDoctorId": "u-1",
       "vitals": {
         "heartRate": 124,
         "bloodPressure": "165/102",

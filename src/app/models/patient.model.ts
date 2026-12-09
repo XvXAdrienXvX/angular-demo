@@ -15,5 +15,6 @@ export type Patient = {
   condition: string;
   status: 'stable' | 'warning' | 'critical';
   assignedDoctor: string;
+  assignedDoctorId: string;
   vitals: PatientVitals;
 };
